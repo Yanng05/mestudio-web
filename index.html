@@ -958,11 +958,11 @@
             </div>
           </article>
 
-          <!-- Closet -->
+          <!-- Closet (Closet  (1) tiene doble espacio en tu carpeta img) -->
           <article class="project-card">
             <div class="carousel" data-carousel>
               <div class="carousel-track">
-                <div class="carousel-slide"><img src="img/Closet (1).webp" alt="Closet proyecto 1" loading="lazy" /></div>
+                <div class="carousel-slide"><img src="img/Closet  (1).webp" alt="Closet proyecto 1" loading="lazy" /></div>
                 <div class="carousel-slide"><img src="img/Closet (2).webp" alt="Closet proyecto 2" loading="lazy" /></div>
                 <div class="carousel-slide"><img src="img/Closet (3).webp" alt="Closet proyecto 3" loading="lazy" /></div>
                 <div class="carousel-slide"><img src="img/Closet (4).webp" alt="Closet proyecto 4" loading="lazy" /></div>
@@ -1087,6 +1087,28 @@
 
   <script>
     const WHATSAPP_NUMBER = '56959089885';
+
+    // Respaldo automático de extensión/espacios por si algún archivo se subió en jpg/jpeg/png o con espacio simple
+    document.querySelectorAll('img[src^="img/"]').forEach((img) => {
+      const originalSrc = img.getAttribute('src');
+      const baseWithoutExt = originalSrc.replace(/\.(webp|jpg|jpeg|png)$/i, '');
+      const normalizedBase = baseWithoutExt.replace(/\s+/g, ' ');
+      const candidates = [
+        `${baseWithoutExt}.webp`,
+        `${normalizedBase}.webp`,
+        `${baseWithoutExt}.jpg`,
+        `${normalizedBase}.jpg`,
+        `${baseWithoutExt}.jpeg`,
+        `${baseWithoutExt}.png`
+      ].filter((value, index, self) => self.indexOf(value) === index && value !== originalSrc);
+
+      let attempt = 0;
+      img.addEventListener('error', () => {
+        if (attempt < candidates.length) {
+          img.src = candidates[attempt++];
+        }
+      });
+    });
 
     // Carruseles de portafolio
     document.querySelectorAll('[data-carousel]').forEach((carousel) => {
