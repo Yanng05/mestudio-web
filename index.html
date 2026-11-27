@@ -472,7 +472,7 @@
       width: 100%;
     }
 
-    /* Portfolio — imágenes de cards 1/3 más altas (aspect-ratio 1 / 1 en lugar de 4 / 3) */
+    /* Portfolio — todas las cards con imagen llena hasta el tope como Closet */
     .portfolio-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -491,32 +491,44 @@
 
     .carousel {
       position: relative;
+      width: 100%;
       aspect-ratio: 1 / 1;
       background-color: #EAE4DC;
       overflow: hidden;
+      margin: 0;
+      padding: 0;
     }
 
     .carousel-track {
       display: flex;
+      width: 100%;
       height: 100%;
       transition: transform var(--transition);
     }
 
     .carousel-slide {
+      flex: 0 0 100%;
       min-width: 100%;
+      width: 100%;
       height: 100%;
+      overflow: hidden;
+      position: relative;
     }
 
     .carousel-slide img {
+      display: block;
       width: 100%;
       height: 100%;
+      max-width: none;
       object-fit: cover;
+      object-position: center top;
     }
 
     .carousel-btn {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
+      z-index: 3;
       width: 38px;
       height: 38px;
       border-radius: 50%;
@@ -548,6 +560,7 @@
       position: absolute;
       right: 12px;
       bottom: 12px;
+      z-index: 3;
       padding: 4px 10px;
       border-radius: var(--radius-pill);
       background-color: rgba(31, 29, 27, 0.72);
@@ -958,11 +971,11 @@
             </div>
           </article>
 
-          <!-- Closet (Closet  (1) conserva doble espacio exacto según carpeta img) -->
+          <!-- Closet -->
           <article class="project-card">
             <div class="carousel" data-carousel>
               <div class="carousel-track">
-                <div class="carousel-slide"><img src="img/Closet  (1).webp" alt="Closet proyecto 1" loading="lazy" /></div>
+                <div class="carousel-slide"><img src="img/Closet (1).webp" alt="Closet proyecto 1" loading="lazy" /></div>
                 <div class="carousel-slide"><img src="img/Closet (2).webp" alt="Closet proyecto 2" loading="lazy" /></div>
                 <div class="carousel-slide"><img src="img/Closet (3).webp" alt="Closet proyecto 3" loading="lazy" /></div>
                 <div class="carousel-slide"><img src="img/Closet (4).webp" alt="Closet proyecto 4" loading="lazy" /></div>
@@ -1088,16 +1101,16 @@
   <script>
     const WHATSAPP_NUMBER = '56959089885';
 
-    // Respaldo automático de extensión/espacios por si algún archivo se subió en jpg/jpeg/png o con espacio simple/doble
+    // Respaldo automático de extensión/espacios por si algún archivo tiene doble espacio o extensión distinta
     document.querySelectorAll('img[src^="img/"]').forEach((img) => {
       const originalSrc = img.getAttribute('src');
       const baseWithoutExt = originalSrc.replace(/\.(webp|jpg|jpeg|png)$/i, '');
-      const normalizedBase = baseWithoutExt.replace(/\s+/g, ' ');
+      const doubleSpaceBase = baseWithoutExt.replace(/\s+\(/, '  (');
       const candidates = [
         `${baseWithoutExt}.webp`,
-        `${normalizedBase}.webp`,
+        `${doubleSpaceBase}.webp`,
         `${baseWithoutExt}.jpg`,
-        `${normalizedBase}.jpg`,
+        `${doubleSpaceBase}.jpg`,
         `${baseWithoutExt}.jpeg`,
         `${baseWithoutExt}.png`
       ].filter((value, index, self) => self.indexOf(value) === index && value !== originalSrc);
