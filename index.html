@@ -1,589 +1,1147 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ME Estudio Deco — Maca Espinoza | Diseño, Mobiliario a Medida y Decoración</title>
-  <meta name="description" content="Transformamos hogares y proyectos en Chile mediante diseño, fabricación e instalación de muebles a medida, modelado 3D, planimetría y asesorías de decoración." />
+  <title>ME ESTUDIO DECO | Maca Espinoza — Diseño Interior, Mobiliario a Medida y 3D</title>
+  <meta name="description" content="ME ESTUDIO DECO por Maca Espinoza (@me_estudiodeco). Diseño, fabricación e instalación de muebles, modelado 3D, planimetría básica y asesoría en decoración en Chile." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Outfit', 'sans-serif'],
-          },
-          colors: {
-            terra: {
-              DEFAULT: '#A8764C',
-              dark: '#8E623D',
-              light: '#F7F2ED',
-            },
-            sage: {
-              DEFAULT: '#9BA294',
-              dark: '#828A7B',
-              light: '#F3F4F1',
-            },
-            sand: '#FAF8F5',
-            charcoal: '#232322',
-          },
-        },
-      },
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
-    body {
-      font-family: 'Outfit', sans-serif;
-      color: #232322;
-      background-color: #FFFFFF;
+    :root {
+      --bg-canvas: #FAF8F5;
+      --bg-surface: #FFFFFF;
+      --bg-soft: #F3EFEA;
+      --ink-primary: #1F1D1B;
+      --ink-secondary: #5C5650;
+      --ink-muted: #857E76;
+      --accent-terracotta: #A8764C;
+      --accent-terracotta-dark: #8D5F39;
+      --accent-sage: #8C9688;
+      --accent-sage-dark: #747E70;
+      --whatsapp-forest: #245C43;
+      --whatsapp-forest-dark: #1B4733;
+      --border-subtle: rgba(31, 29, 27, 0.09);
+      --shadow-header: 0 2px 14px rgba(0, 0, 0, 0.03);
+      --shadow-minimal: 0 22px 54px rgba(0, 0, 0, 0.045), 0 2px 10px rgba(0, 0, 0, 0.02);
+      --shadow-card: 0 10px 30px rgba(31, 29, 27, 0.06);
+      --shadow-float: 0 12px 28px rgba(27, 71, 51, 0.24);
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --radius-pill: 999px;
+      --max-width: 1180px;
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+      box-shadow: var(--shadow-header);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 76px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 1px;
+      color: #000000;
+    }
+
+    .brand-title {
+      font-family: 'Century Gothic', 'Jost', 'Outfit', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #000000;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink-primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: var(--radius-pill);
+      font-weight: 500;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform var(--transition), background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-sage);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-sage-dark);
+    }
+
+    .btn-terracotta {
+      background-color: var(--accent-terracotta);
+      color: #FFFFFF;
+    }
+
+    .btn-terracotta:hover {
+      background-color: var(--accent-terracotta-dark);
+    }
+
+    .btn-outline {
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-outline:hover {
+      border-color: rgba(31, 29, 27, 0.24);
+    }
+
+    /* Portada inicial ME ESTUDIO minimalista, espaciosa y liviana */
+    .studio-cover {
+      padding: 36px 0 8px;
+    }
+
+    .studio-cover-card {
+      background-color: #FFFFFF;
+      border-radius: 32px;
+      padding: clamp(56px, 8vw, 92px) 24px;
+      text-align: center;
+      border: 1px solid rgba(0, 0, 0, 0.03);
+      box-shadow: var(--shadow-minimal);
+    }
+
+    .studio-cover-wordmark {
+      display: inline-block;
+      font-family: 'Century Gothic', 'Jost', 'Outfit', sans-serif;
+      font-size: clamp(1.85rem, 4.2vw, 3.1rem);
+      font-weight: 400;
+      letter-spacing: 0.42em;
+      padding-left: 0.42em;
+      text-transform: uppercase;
+      color: #000000;
+      line-height: 1.15;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 68px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-surface);
+      border: 1px solid rgba(168, 118, 76, 0.18);
+      color: var(--accent-terracotta);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .hero-eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent-terracotta);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.45rem, 4.8vw, 3.85rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: var(--accent-terracotta);
+      font-weight: 500;
+    }
+
+    .hero-copy {
+      font-size: 1.06rem;
+      color: var(--ink-secondary);
+      max-width: 540px;
+      line-height: 1.68;
+      margin-bottom: 30px;
+    }
+
+    .hero-copy strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .hero-bottom-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 22px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.94rem;
+      color: var(--ink-primary);
+    }
+
+    .hero-bottom-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 500;
+    }
+
+    .hero-domain-tag {
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      font-weight: 400;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-terracotta {
+      background-color: var(--accent-terracotta);
+    }
+
+    .dot-sage {
+      background-color: var(--accent-sage);
+    }
+
+    .hero-media {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background-color: var(--bg-soft);
+      box-shadow: var(--shadow-card);
+      aspect-ratio: 4 / 4.6;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-badge-card {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-badge-card strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .hero-badge-card small {
+      color: var(--ink-secondary);
+      font-size: 0.82rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 68px 0;
+    }
+
+    .section-header {
+      margin-bottom: 40px;
+      max-width: 680px;
+    }
+
+    .section-header.centered {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-terracotta);
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.85rem, 3.4vw, 2.6rem);
+      font-weight: 500;
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .section-header h2 span {
+      color: var(--accent-terracotta);
+    }
+
+    .section-header p {
+      color: var(--ink-secondary);
+      font-size: 1rem;
+    }
+
+    /* Services — 3 tarjetas completas */
+    .services-section {
+      background-color: var(--bg-soft);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 26px;
+    }
+
+    .service-num-ring {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .service-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #FFFFFF;
+    }
+
+    .service-num.sage {
+      background-color: var(--accent-sage);
+    }
+
+    .service-num.terracotta {
+      background-color: var(--accent-terracotta);
+    }
+
+    .service-card h3 {
+      font-size: 1.38rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: var(--ink-secondary);
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+
+    .service-card .btn {
+      width: 100%;
+    }
+
+    /* Portfolio */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .project-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .carousel {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background-color: #EAE4DC;
+      overflow: hidden;
+    }
+
     .carousel-track {
       display: flex;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      height: 100%;
+      transition: transform var(--transition);
     }
+
     .carousel-slide {
-      flex: 0 0 100%;
+      min-width: 100%;
+      height: 100%;
+    }
+
+    .carousel-slide img {
       width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background-color: rgba(255, 255, 255, 0.92);
+      color: var(--ink-primary);
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      transition: background-color var(--transition);
+    }
+
+    .carousel-btn:hover {
+      background-color: #FFFFFF;
+    }
+
+    .carousel-btn.prev {
+      left: 12px;
+    }
+
+    .carousel-btn.next {
+      right: 12px;
+    }
+
+    .carousel-counter {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(31, 29, 27, 0.72);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .project-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .project-body h3 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .project-body p {
+      color: var(--ink-secondary);
+      font-size: 0.94rem;
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 8px;
+    }
+
+    .text-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent-terracotta);
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .text-link:hover {
+      color: var(--accent-terracotta-dark);
+    }
+
+    /* Quote Form */
+    .quote-section {
+      background-color: var(--bg-soft);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .quote-wrapper {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .quote-info-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .quote-info-card h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .quote-info-card p {
+      color: var(--ink-secondary);
+      margin-bottom: 20px;
+    }
+
+    .quote-contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.95rem;
+      color: var(--ink-primary);
+    }
+
+    .quote-form {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--ink-primary);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(31, 29, 27, 0.16);
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-size: 0.95rem;
+    }
+
+    .form-group textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 36px 0;
+      border-top: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      color: var(--ink-secondary);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Floating WhatsApp en verde bosque oscuro */
+    .whatsapp-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 120;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border-radius: var(--radius-pill);
+      background-color: var(--whatsapp-forest);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-float);
+      transition: transform var(--transition), background-color var(--transition);
+    }
+
+    .whatsapp-float:hover {
+      transform: translateY(-2px);
+      background-color: var(--whatsapp-forest-dark);
+    }
+
+    .whatsapp-float svg {
+      width: 19px;
+      height: 19px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .services-grid,
+      .portfolio-grid,
+      .quote-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .whatsapp-float span {
+        display: none;
+      }
+
+      .whatsapp-float {
+        width: 56px;
+        height: 56px;
+        padding: 0;
+        justify-content: center;
+      }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-terra/20 selection:text-charcoal">
+<body>
 
-  <!-- Navbar -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-neutral-100">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3.5 group">
-        <span class="w-9 h-9 rounded-full p-0.5 border border-neutral-200 flex items-center justify-center shrink-0">
-          <span class="w-full h-full rounded-full bg-gradient-to-br from-terra to-sage"></span>
-        </span>
-        <div class="leading-tight">
-          <span class="block text-sm sm:text-base font-medium tracking-[0.2em] text-charcoal uppercase">ME ESTUDIO DECO</span>
-          <span class="block text-[10px] sm:text-[11px] tracking-[0.22em] text-neutral-400 uppercase mt-0.5">MACA ESPINOZA</span>
-        </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-mark" aria-label="ME ESTUDIO inicio">
+        <span class="brand-title">ME ESTUDIO</span>
+        <span class="brand-sub">Maca Espinoza · @me_estudiodeco</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-9 text-sm font-normal text-neutral-600">
-        <a href="#servicios" class="hover:text-terra transition-colors">Servicios</a>
-        <a href="#proyectos" class="hover:text-terra transition-colors">Proyectos</a>
-        <a href="#cotizar" class="hover:text-terra transition-colors">Cotizar</a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#proyectos-2026">Proyectos realizados 2026</a>
+        <a href="#cotizar">Cotizar</a>
       </nav>
 
-      <a href="#cotizar" class="inline-flex items-center gap-2 bg-sage hover:bg-sage-dark text-white text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full shadow-sm transition-all">
-        <span>Cotizar ahora</span>
-        <span aria-hidden="true">→</span>
-      </a>
+      <a href="#cotizar" class="btn btn-primary">Cotizar ahora</a>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="py-14 sm:py-20 lg:py-24 bg-white">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-      <div class="lg:col-span-7">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-neutral-200 bg-sand/70 text-[11px] font-medium tracking-[0.18em] text-terra uppercase mb-7">
-          <span class="w-1.5 h-1.5 rounded-full bg-terra"></span>
-          <span>DISEÑO | CONSTRUCCIÓN | DECORACIÓN</span>
-        </div>
-
-        <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-light tracking-tight text-charcoal leading-[1.12] mb-6">
-          Elevemos juntos <span class="text-terra font-normal">tus espacios</span> con diseño a tu medida.
-        </h1>
-
-        <p class="text-base sm:text-lg font-light text-neutral-600 leading-relaxed max-w-xl mb-9">
-          Soy <strong class="font-medium text-charcoal">Maca Espinoza (@me_estudiodeco)</strong>. Transformamos hogares y proyectos en Chile mediante diseño, fabricación e instalación de muebles, modelado 3D, planimetría y datos prácticos de decoración.
-        </p>
-
-        <div class="flex flex-wrap items-center gap-4 mb-10">
-          <a href="#cotizar" class="inline-flex items-center justify-center gap-2.5 bg-sage hover:bg-sage-dark text-white text-sm font-medium px-7 py-3.5 rounded-full shadow-sm transition-all">
-            <span>Cotizar mi proyecto por WhatsApp</span>
-            <span aria-hidden="true">→</span>
-          </a>
-          <a href="#proyectos" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full border border-neutral-200 hover:border-charcoal text-sm font-normal text-charcoal transition-colors">
-            Ver proyectos realizados
-          </a>
-        </div>
-
-        <div class="pt-6 border-t border-neutral-100 flex flex-wrap items-center gap-6 text-xs sm:text-sm text-neutral-600">
-          <div class="flex items-center gap-2.5">
-            <span class="w-5 h-5 rounded-full border border-neutral-200 p-0.5 flex items-center justify-center">
-              <span class="w-full h-full rounded-full bg-terra"></span>
-            </span>
-            <span>Asesorías y 3D</span>
-          </div>
-          <div class="flex items-center gap-2.5">
-            <span class="w-5 h-5 rounded-full border border-neutral-200 p-0.5 flex items-center justify-center">
-              <span class="w-full h-full rounded-full bg-sage"></span>
-            </span>
-            <span>Diseñar a medida</span>
-          </div>
-          <span class="text-neutral-400 text-xs">· mestudio.cl</span>
-        </div>
-      </div>
-
-      <div class="lg:col-span-5">
-        <div class="relative rounded-3xl overflow-hidden shadow-lg aspect-[4/5] bg-sand">
-          <img
-            src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=80"
-            alt="Diseño interior y mobiliario a medida ME Estudio Deco"
-            class="w-full h-full object-cover"
-          />
-          <div class="absolute inset-x-4 bottom-4 bg-white/95 backdrop-blur-md rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 shadow-md">
-            <div>
-              <span class="block text-[10px] font-medium tracking-[0.18em] text-terra uppercase">PORTAFOLIO CHILE</span>
-              <p class="text-sm sm:text-base font-medium text-charcoal mt-0.5">Diseño interior &amp; mobiliario</p>
-            </div>
-            <a href="#cotizar" class="bg-sage hover:bg-sage-dark text-white text-xs font-medium px-4 py-2 rounded-full transition-colors shrink-0">
-              Cotizar
-            </a>
-          </div>
+  <main>
+    <!-- Portada minimalista ME ESTUDIO -->
+    <div class="studio-cover">
+      <div class="container">
+        <div class="studio-cover-card">
+          <span class="studio-cover-wordmark">ME ESTUDIO</span>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- Servicios Principales -->
-  <section id="servicios" class="py-20 sm:py-24 bg-sand">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="block text-xs font-medium tracking-[0.22em] text-terra uppercase mb-3">SERVICIOS PRINCIPALES</span>
-        <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-light text-charcoal leading-tight">
-          Todo lo que necesitas para <span class="text-terra font-normal">renovar tu hogar</span>
-        </h2>
-        <p class="text-sm sm:text-base font-light text-neutral-600 mt-4 leading-relaxed">
-          Desde el primer plano 3D hasta la instalación final de cada mueble y la selección de detalles decorativos.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-        <!-- Servicio 01 -->
-        <div class="bg-white rounded-3xl p-8 border border-neutral-100 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="w-11 h-11 rounded-full border border-neutral-200 p-1 flex items-center justify-center mb-6">
-              <span class="w-full h-full rounded-full bg-terra text-white text-xs font-medium flex items-center justify-center">01</span>
-            </div>
-            <h3 class="text-xl font-medium text-charcoal mb-3">Mobiliario a medida</h3>
-            <p class="text-sm font-light text-neutral-600 leading-relaxed mb-8">
-              Diseño, fabricación e instalación de muebles personalizados —como clósets, recibidores y livings— pensados para aprovechar cada centímetro.
-            </p>
-          </div>
-          <a href="#cotizar" data-service="Mobiliario a medida" class="service-cta w-full inline-flex items-center justify-center gap-2 bg-sage hover:bg-sage-dark text-white text-xs sm:text-sm font-medium py-3.5 px-5 rounded-full transition-colors">
-            <span>Cotizar mobiliario</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
-
-        <!-- Servicio 02 -->
-        <div class="bg-white rounded-3xl p-8 border border-neutral-100 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="w-11 h-11 rounded-full border border-neutral-200 p-1 flex items-center justify-center mb-6">
-              <span class="w-full h-full rounded-full bg-sage text-white text-xs font-medium flex items-center justify-center">02</span>
-            </div>
-            <h3 class="text-xl font-medium text-charcoal mb-3">Proyectos y planimetría</h3>
-            <p class="text-sm font-light text-neutral-600 leading-relaxed mb-8">
-              Desarrollo de modelado 3D, planos técnicos y asesorías integrales de remodelación para visualizar tu espacio antes de construir.
-            </p>
-          </div>
-          <a href="#cotizar" data-service="3D y Remodelación" class="service-cta w-full inline-flex items-center justify-center gap-2 bg-sage hover:bg-sage-dark text-white text-xs sm:text-sm font-medium py-3.5 px-5 rounded-full transition-colors">
-            <span>Consultar proyecto 3D</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
-
-        <!-- Servicio 03 -->
-        <div class="bg-white rounded-3xl p-8 border border-neutral-100 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="w-11 h-11 rounded-full border border-neutral-200 p-1 flex items-center justify-center mb-6">
-              <span class="w-full h-full rounded-full bg-terra text-white text-xs font-medium flex items-center justify-center">03</span>
-            </div>
-            <h3 class="text-xl font-medium text-charcoal mb-3">Datos de decoración</h3>
-            <p class="text-sm font-light text-neutral-600 leading-relaxed mb-8">
-              Recorridos por tiendas en Chile —como IKEA o Paris Alto Las Condes— y consejos prácticos de organización y styling para el hogar.
-            </p>
-          </div>
-          <a href="https://www.instagram.com/me_estudiodeco/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-sage hover:bg-sage-dark text-white text-xs sm:text-sm font-medium py-3.5 px-5 rounded-full transition-colors">
-            <span>Ver datos en Instagram</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Portafolio / Proyectos Realizados -->
-  <section id="proyectos" class="py-20 sm:py-24 bg-white">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
         <div>
-          <span class="block text-xs font-medium tracking-[0.2em] text-terra uppercase mb-2">PORTAFOLIO</span>
-          <h2 class="text-3xl sm:text-4xl font-light text-charcoal">Proyectos realizados</h2>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2" id="portfolio-filters">
-          <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs font-medium bg-charcoal text-white transition-colors">Todos</button>
-          <button type="button" data-filter="mobiliario" class="filter-btn px-4 py-2 rounded-full text-xs font-normal border border-neutral-200 text-neutral-600 hover:border-charcoal transition-colors">Mobiliario a medida</button>
-          <button type="button" data-filter="3d" class="filter-btn px-4 py-2 rounded-full text-xs font-normal border border-neutral-200 text-neutral-600 hover:border-charcoal transition-colors">3D y remodelación</button>
-          <button type="button" data-filter="deco" class="filter-btn px-4 py-2 rounded-full text-xs font-normal border border-neutral-200 text-neutral-600 hover:border-charcoal transition-colors">Datos deco</button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="projects-grid">
-        <!-- Card 1 -->
-        <article class="project-card group rounded-3xl overflow-hidden border border-neutral-200/80 bg-sand/40 shadow-sm" data-category="mobiliario">
-          <div class="relative aspect-[4/3] overflow-hidden bg-neutral-100 carousel-container" data-carousel>
-            <div class="carousel-track h-full">
-              <div class="carousel-slide h-full">
-                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80" alt="Mueble de living y revestimiento vista 1" class="w-full h-full object-cover" />
-              </div>
-              <div class="carousel-slide h-full">
-                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80" alt="Mueble de living y revestimiento vista 2" class="w-full h-full object-cover" />
-              </div>
-              <div class="carousel-slide h-full">
-                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=80" alt="Mueble de living y revestimiento vista 3" class="w-full h-full object-cover" />
-              </div>
-            </div>
-            <span class="absolute top-4 left-4 bg-white/95 backdrop-blur-sm text-charcoal text-[11px] font-medium px-3.5 py-1 rounded-full shadow-sm">Mobiliario a medida</span>
-            <button type="button" class="carousel-prev absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-charcoal flex items-center justify-center shadow opacity-0 group-hover:opacity-100 transition-opacity" aria-label="Anterior">‹</button>
-            <button type="button" class="carousel-next absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-charcoal flex items-center justify-center shadow opacity-0 group-hover:opacity-100 transition-opacity" aria-label="Siguiente">›</button>
-            <div class="carousel-dots absolute bottom-3.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5"></div>
-          </div>
-          <div class="px-6 py-4 bg-sand/60 flex items-center justify-between gap-4">
-            <div>
-              <span class="block text-[10px] font-medium tracking-[0.16em] text-terra uppercase">LIVING · FABRICACIÓN E INSTALACIÓN</span>
-              <h3 class="text-base sm:text-lg font-medium text-charcoal mt-0.5">Mueble de living y revestimiento</h3>
-            </div>
-            <a href="#cotizar" data-service="Mobiliario a medida" class="service-cta bg-sage hover:bg-sage-dark text-white text-xs font-medium px-4 py-2 rounded-full transition-colors shrink-0">
-              Cotizar →
-            </a>
-          </div>
-        </article>
-
-        <!-- Card 2 -->
-        <article class="project-card group rounded-3xl overflow-hidden border border-neutral-200/80 bg-sand/40 shadow-sm" data-category="3d">
-          <div class="relative aspect-[4/3] overflow-hidden bg-neutral-100 carousel-container" data-carousel>
-            <div class="carousel-track h-full">
-              <div class="carousel-slide h-full">
-                <img src="https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?auto=format&fit=crop&w=1000&q=80" alt="Remodelación integral con 3D vista 1" class="w-full h-full object-cover" />
-              </div>
-              <div class="carousel-slide h-full">
-                <img src="https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=1000&q=80" alt="Remodelación integral con 3D vista 2" class="w-full h-full object-cover" />
-              </div>
-              <div class="carousel-slide h-full">
-                <img src="https://images.unsplash.com/photo-1616137466211-f939a420be84?auto=format&fit=crop&w=1000&q=80" alt="Remodelación integral con 3D vista 3" class="w-full h-full object-cover" />
-              </div>
-            </div>
-            <span class="absolute top-4 left-4 bg-white/95 backdrop-blur-sm text-charcoal text-[11px] font-medium px-3.5 py-1 rounded-full shadow-sm">Proyectos y planimetría</span>
-            <button type="button" class="carousel-prev absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-charcoal flex items-center justify-center shadow opacity-0 group-hover:opacity-100 transition-opacity" aria-label="Anterior">‹</button>
-            <button type="button" class="carousel-next absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-charcoal flex items-center justify-center shadow opacity-0 group-hover:opacity-100 transition-opacity" aria-label="Siguiente">›</button>
-            <div class="carousel-dots absolute bottom-3.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5"></div>
-          </div>
-          <div class="px-6 py-4 bg-sand/60 flex items-center justify-between gap-4">
-            <div>
-              <span class="block text-[10px] font-medium tracking-[0.16em] text-terra uppercase">MODELADO 3D · PLANOS TÉCNICOS</span>
-              <h3 class="text-base sm:text-lg font-medium text-charcoal mt-0.5">Remodelación integral con 3D</h3>
-            </div>
-            <a href="#cotizar" data-service="3D y Remodelación" class="service-cta bg-sage hover:bg-sage-dark text-white text-xs font-medium px-4 py-2 rounded-full transition-colors shrink-0">
-              Cotizar →
-            </a>
-          </div>
-        </article>
-
-        <!-- Card 3 -->
-        <article class="project-card group rounded-3xl overflow-hidden border border-neutral-200/80 bg-sand/40 shadow-sm" data-category="mobiliario">
-          <div class="relative aspect-[4/3] overflow-hidden bg-neutral-100 carousel-container" data-carousel>
-            <div class="carousel-track h-full">
-              <div class="carousel-slide h-full">
-                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1000&q=80" alt="Clósets y recibidor funcional vista 1" class="w-full h-full object-cover" />
-              </div>
-              <div class="carousel-slide h-full">
-                <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1000&q=80" alt="Clósets y recibidor funcional vista 2" class="w-full h-full object-cover" />
-              </div>
-              <div class="carousel-slide h-full">
-                <img src="https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=1000&q=80" alt="Clósets y recibidor funcional vista 3" class="w-full h-full object-cover" />
-              </div>
-            </div>
-            <span class="absolute top-4 left-4 bg-white/95 backdrop-blur-sm text-charcoal text-[11px] font-medium px-3.5 py-1 rounded-full shadow-sm">Mobiliario a medida</span>
-            <button type="button" class="carousel-prev absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-charcoal flex items-center justify-center shadow opacity-0 group-hover:opacity-100 transition-opacity" aria-label="Anterior">‹</button>
-            <button type="button" class="carousel-next absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-charcoal flex items-center justify-center shadow opacity-0 group-hover:opacity-100 transition-opacity" aria-label="Siguiente">›</button>
-            <div class="carousel-dots absolute bottom-3.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5"></div>
-          </div>
-          <div class="px-6 py-4 bg-sand/60 flex items-center justify-between gap-4">
-            <div>
-              <span class="block text-[10px] font-medium tracking-[0.16em] text-terra uppercase">CLÓSETS · RECIBIDORES A MEDIDA</span>
-              <h3 class="text-base sm:text-lg font-medium text-charcoal mt-0.5">Clósets y recibidor funcional</h3>
-            </div>
-            <a href="#cotizar" data-service="Mobiliario a medida" class="service-cta bg-sage hover:bg-sage-dark text-white text-xs font-medium px-4 py-2 rounded-full transition-colors shrink-0">
-              Cotizar →
-            </a>
-          </div>
-        </article>
-
-        <!-- Card 4 -->
-        <article class="project-card group rounded-3xl overflow-hidden border border-neutral-200/80 bg-sand/40 shadow-sm" data-category="deco">
-          <div class="relative aspect-[4/3] overflow-hidden bg-neutral-100 carousel-container" data-carousel>
-            <div class="carousel-track h-full">
-              <div class="carousel-slide h-full">
-                <img src="https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=1000&q=80" alt="Curaduría en tiendas y orden vista 1" class="w-full h-full object-cover" />
-              </div>
-              <div class="carousel-slide h-full">
-                <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=1000&q=80" alt="Curaduría en tiendas y orden vista 2" class="w-full h-full object-cover" />
-              </div>
-              <div class="carousel-slide h-full">
-                <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1000&q=80" alt="Curaduría en tiendas y orden vista 3" class="w-full h-full object-cover" />
-              </div>
-            </div>
-            <span class="absolute top-4 left-4 bg-white/95 backdrop-blur-sm text-charcoal text-[11px] font-medium px-3.5 py-1 rounded-full shadow-sm">Datos de decoración</span>
-            <button type="button" class="carousel-prev absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-charcoal flex items-center justify-center shadow opacity-0 group-hover:opacity-100 transition-opacity" aria-label="Anterior">‹</button>
-            <button type="button" class="carousel-next absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-charcoal flex items-center justify-center shadow opacity-0 group-hover:opacity-100 transition-opacity" aria-label="Siguiente">›</button>
-            <div class="carousel-dots absolute bottom-3.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5"></div>
-          </div>
-          <div class="px-6 py-4 bg-sand/60 flex items-center justify-between gap-4">
-            <div>
-              <span class="block text-[10px] font-medium tracking-[0.16em] text-terra uppercase">IKEA · PARIS · ORGANIZACIÓN</span>
-              <h3 class="text-base sm:text-lg font-medium text-charcoal mt-0.5">Curaduría en tiendas y orden</h3>
-            </div>
-            <a href="https://www.instagram.com/me_estudiodeco/" target="_blank" rel="noopener noreferrer" class="bg-sage hover:bg-sage-dark text-white text-xs font-medium px-4 py-2 rounded-full transition-colors shrink-0">
-              Ver datos →
-            </a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Cotizador / Contacto -->
-  <section id="cotizar" class="py-20 sm:py-24 bg-sand">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      <div class="bg-white rounded-[32px] border border-neutral-200/80 p-8 sm:p-12 lg:p-14 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <div class="lg:col-span-5">
-          <span class="inline-block px-4 py-1.5 rounded-full bg-sand text-xs font-medium text-neutral-700 mb-6">
-            Hablemos de tu proyecto
+          <span class="hero-eyebrow">
+            <i class="hero-eyebrow-dot"></i>
+            DISEÑO | CONSTRUCCIÓN | DECORACIÓN
           </span>
-          <h2 class="text-3xl sm:text-4xl font-light text-charcoal leading-tight mb-5">
-            ¿Listo para cotizar tu <span class="text-terra font-normal">mueble o remodelación</span>?
-          </h2>
-          <p class="text-sm sm:text-base font-light text-neutral-600 leading-relaxed mb-8">
-            Completa estos datos rápidos y abre tu solicitud lista en WhatsApp, o escríbenos directamente a nuestro correo corporativo.
+          <h1>Elevemos juntos <span>tus espacios</span> con diseño a tu medida.</h1>
+          <p class="hero-copy">
+            Soy <strong>Maca Espinoza (@me_estudiodeco)</strong>. Transformamos hogares y proyectos en Chile mediante diseño, fabricación e instalación de muebles, modelado 3D, planimetría y datos prácticos de decoración.
           </p>
 
-          <div class="space-y-3 text-sm">
-            <a href="mailto:contacto@mestudio.cl" class="flex items-center gap-3 text-charcoal hover:text-terra transition-colors">
-              <span class="w-2.5 h-2.5 rounded-full bg-terra"></span>
-              <span class="underline underline-offset-4">contacto@mestudio.cl</span>
-            </a>
-            <a href="https://www.instagram.com/me_estudiodeco/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-charcoal hover:text-terra transition-colors">
-              <span class="w-2.5 h-2.5 rounded-full bg-sage"></span>
-              <span>@me_estudiodeco</span>
-            </a>
+          <div class="hero-actions">
+            <a href="https://wa.me/56959089885?text=Hola%20Maca%2C%20quiero%20cotizar%20mi%20proyecto%20en%20ME%20ESTUDIO%20DECO." target="_blank" rel="noopener noreferrer" class="btn btn-primary">Cotizar mi proyecto por WhatsApp →</a>
+            <a href="#proyectos-2026" class="btn btn-outline">Ver proyectos realizados</a>
+          </div>
+
+          <div class="hero-bottom-bar">
+            <span class="hero-bottom-item"><i class="dot dot-terracotta"></i> Asesorías y 3D</span>
+            <span class="hero-bottom-item"><i class="dot dot-sage"></i> Diseñar a medida</span>
+            <span class="hero-domain-tag">· mestudio.cl</span>
           </div>
         </div>
 
-        <div class="lg:col-span-7">
-          <form id="quote-form" class="bg-sand/60 rounded-3xl p-6 sm:p-8 border border-neutral-200/70 space-y-5">
+        <div class="hero-media">
+          <img src="img/portada.webp" alt="Portada ME ESTUDIO DECO" />
+          <div class="hero-badge-card">
             <div>
-              <label class="block text-[11px] font-semibold tracking-[0.12em] text-charcoal uppercase mb-2.5">¿QUÉ NECESITAS COTIZAR?</label>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="service-selector">
-                <button type="button" data-value="Mobiliario a medida" class="service-pill active py-2.5 px-3 rounded-xl text-xs font-medium bg-terra text-white border border-terra transition-all">
-                  Mobiliario a medida
-                </button>
-                <button type="button" data-value="3D y Remodelación" class="service-pill py-2.5 px-3 rounded-xl text-xs font-normal bg-white text-charcoal border border-neutral-200 hover:border-terra transition-all">
-                  3D y Remodelación
-                </button>
-                <button type="button" data-value="Asesoría Deco" class="service-pill py-2.5 px-3 rounded-xl text-xs font-normal bg-white text-charcoal border border-neutral-200 hover:border-terra transition-all">
-                  Asesoría Deco
-                </button>
-              </div>
+              <strong>PORTAFOLIO CHILE</strong>
+              <small>Diseño interior &amp; mobiliario</small>
             </div>
+            <a href="#cotizar" class="btn btn-primary">Cotizar</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="client-name" class="block text-xs font-medium text-charcoal mb-1.5">Tu nombre</label>
-                <input id="client-name" type="text" placeholder="Ej. Camila Rojas" class="w-full bg-white border border-neutral-200 rounded-xl px-4 py-2.5 text-sm text-charcoal placeholder:text-neutral-400 focus:outline-none focus:border-terra" />
-              </div>
-              <div>
-                <label for="client-comuna" class="block text-xs font-medium text-charcoal mb-1.5">Comuna</label>
-                <input id="client-comuna" type="text" placeholder="Ej. Las Condes, Vitacura" class="w-full bg-white border border-neutral-200 rounded-xl px-4 py-2.5 text-sm text-charcoal placeholder:text-neutral-400 focus:outline-none focus:border-terra" />
-              </div>
-            </div>
+    <!-- Servicios (3 tarjetas) -->
+    <section id="servicios" class="services-section">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-tag">Servicios</span>
+          <h2>Diseño integral para <span>tu hogar</span></h2>
+          <p>Desde el primer plano 3D hasta la instalación final de cada mueble y la selección de detalles decorativos.</p>
+        </div>
 
+        <div class="services-grid">
+          <!-- 01 -->
+          <article class="service-card">
             <div>
-              <label for="client-details" class="block text-xs font-medium text-charcoal mb-1.5">Cuéntanos sobre tu espacio</label>
-              <textarea id="client-details" rows="3" placeholder="Ej. Quiero diseñar un clóset o mueble de living de 2,5 metros..." class="w-full bg-white border border-neutral-200 rounded-xl px-4 py-2.5 text-sm text-charcoal placeholder:text-neutral-400 focus:outline-none focus:border-terra"></textarea>
+              <div class="service-num-ring">
+                <span class="service-num terracotta">01</span>
+              </div>
+              <h3>Mobiliario a medida</h3>
+              <p>
+                Diseño, fabricación e instalación de muebles personalizados —como clósets, recibidores y livings— pensados para aprovechar cada centímetro.
+              </p>
+            </div>
+            <div>
+              <a href="#cotizar" data-select-service="Muebles a medida" class="btn btn-primary">Cotizar mobiliario →</a>
+            </div>
+          </article>
+
+          <!-- 02 -->
+          <article class="service-card">
+            <div>
+              <div class="service-num-ring">
+                <span class="service-num sage">02</span>
+              </div>
+              <h3>Proyectos y planimetría básica</h3>
+              <p>
+                Desarrollo de modelado 3D, planos técnicos básicos y asesorías integrales de remodelación para visualizar tu espacio antes de construir.
+              </p>
+            </div>
+            <div>
+              <a href="#cotizar" data-select-service="Diseño 3D" class="btn btn-primary">Consultar proyecto 3D →</a>
+            </div>
+          </article>
+
+          <!-- 03 -->
+          <article class="service-card">
+            <div>
+              <div class="service-num-ring">
+                <span class="service-num terracotta">03</span>
+              </div>
+              <h3>Asesoría en decoración</h3>
+              <p>
+                Recorridos por tiendas en Chile, selección de materiales y consejos prácticos de organización y styling para darle coherencia a tu hogar.
+              </p>
+            </div>
+            <div>
+              <a href="#cotizar" data-select-service="Asesoría en diseño" class="btn btn-primary">Consultar asesoría →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyectos realizados 2026 -->
+    <section id="proyectos-2026">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Portafolio</span>
+          <h2>Proyectos realizados 2026</h2>
+          <p>Selección de trabajos desarrollados en cocinas, racks, clósets y visualizaciones en diseño 3D.</p>
+        </div>
+
+        <div class="portfolio-grid">
+          <!-- Cocinas -->
+          <article class="project-card">
+            <div class="carousel" data-carousel>
+              <div class="carousel-track">
+                <div class="carousel-slide"><img src="img/Cocina (1).webp" alt="Cocina proyecto 1" loading="lazy" /></div>
+                <div class="carousel-slide"><img src="img/Cocina (2).webp" alt="Cocina proyecto 2" loading="lazy" /></div>
+                <div class="carousel-slide"><img src="img/Cocina (3).webp" alt="Cocina proyecto 3" loading="lazy" /></div>
+                <div class="carousel-slide"><img src="img/Cocina (4).webp" alt="Cocina proyecto 4" loading="lazy" /></div>
+                <div class="carousel-slide"><img src="img/Cocina (5).webp" alt="Cocina proyecto 5" loading="lazy" /></div>
+                <div class="carousel-slide"><img src="img/Cocina (6).webp" alt="Cocina proyecto 6" loading="lazy" /></div>
+                <div class="carousel-slide"><img src="img/Cocina (7).webp" alt="Cocina proyecto 7" loading="lazy" /></div>
+                <div class="carousel-slide"><img src="img/Cocina (8).webp" alt="Cocina proyecto 8" loading="lazy" /></div>
+                <div class="carousel-slide"><img src="img/Cocina (9).webp" alt="Cocina proyecto 9" loading="lazy" /></div>
+              </div>
+              <button type="button" class="carousel-btn prev" aria-label="Foto anterior de Cocinas">‹</button>
+              <button type="button" class="carousel-btn next" aria-label="Siguiente foto de Cocinas">›</button>
+              <span class="carousel-counter">1 / 9</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <h3>Cocinas</h3>
+                <p>Distribución funcional, aprovechamiento de almacenaje y terminaciones pensadas para el uso diario.</p>
+              </div>
+              <div class="project-footer">
+                <a href="#cotizar" data-select-service="Muebles a medida" class="text-link">Cotizar cocina a medida →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Racks -->
+          <article class="project-card">
+            <div class="carousel" data-carousel>
+              <div class="carousel-track">
+                <div class="carousel-slide"><img src="img/Racks (1).webp" alt="Racks proyecto 1" loading="lazy" /></div>
+                <div class="carousel-slide"><img src="img/Racks (2).webp" alt="Racks proyecto 2" loading="lazy" /></div>
+                <div class="carousel-slide"><img src="img/Racks (3).webp" alt="Racks proyecto 3" loading="lazy" /></div>
+                <div class="carousel-slide"><img src="img/Racks (4).webp" alt="Racks proyecto 4" loading="lazy" /></div>
+                <div class="carousel-slide"><img src="img/Racks (5).webp" alt="Racks proyecto 5" loading="lazy" /></div>
+                <div class="carousel-slide"><img src="img/Racks (6).webp" alt="Racks proyecto 6" loading="lazy" /></div>
+                <div class="carousel-slide"><img src="img/Racks (7).webp" alt="Racks proyecto 7" loading="lazy" /></div>
+                <div class="carousel-slide"><img src="img/Racks (8).webp" alt="Racks proyecto 8" loading="lazy" /></div>
+                <div class="carousel-slide"><img src="img/Racks (9).webp" alt="Racks proyecto 9" loading="lazy" /></div>
+              </div>
+              <button type="button" class="carousel-btn prev" aria-label="Foto anterior de Racks">‹</button>
+              <button type="button" class="carousel-btn next" aria-label="Siguiente foto de Racks">›</button>
+              <span class="carousel-counter">1 / 9</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <h3>Racks</h3>
+                <p>Muebles de TV y muros integrados a medida con orden visual para cables, equipos y decoración.</p>
+              </div>
+              <div class="project-footer">
+                <a href="#cotizar" data-select-service="Muebles a medida" class="text-link">Cotizar rack a medida →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Closet -->
+          <article class="project-card">
+            <div class="carousel" data-carousel>
+              <div class="carousel-track">
+                <div class="carousel-slide"><img src="img/Closet (1).webp" alt="Closet proyecto 1" loading="lazy" /></div>
+                <div class="carousel-slide"><img src="img/Closet (2).webp" alt="Closet proyecto 2" loading="lazy" /></div>
+                <div class="carousel-slide"><img src="img/Closet (3).webp" alt="Closet proyecto 3" loading="lazy" /></div>
+                <div class="carousel-slide"><img src="img/Closet (4).webp" alt="Closet proyecto 4" loading="lazy" /></div>
+                <div class="carousel-slide"><img src="img/Closet (5).webp" alt="Closet proyecto 5" loading="lazy" /></div>
+              </div>
+              <button type="button" class="carousel-btn prev" aria-label="Foto anterior de Closet">‹</button>
+              <button type="button" class="carousel-btn next" aria-label="Siguiente foto de Closet">›</button>
+              <span class="carousel-counter">1 / 5</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <h3>Closet</h3>
+                <p>Interiores modulares, cajoneras y distribución personalizada para dormitorios y vestidores.</p>
+              </div>
+              <div class="project-footer">
+                <a href="#cotizar" data-select-service="Muebles a medida" class="text-link">Cotizar clóset a medida →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Diseño 3D -->
+          <article class="project-card">
+            <div class="carousel" data-carousel>
+              <div class="carousel-track">
+                <div class="carousel-slide"><img src="img/3D (1).webp" alt="Diseño 3D proyecto 1" loading="lazy" /></div>
+                <div class="carousel-slide"><img src="img/3D (2).webp" alt="Diseño 3D proyecto 2" loading="lazy" /></div>
+                <div class="carousel-slide"><img src="img/3D (3).webp" alt="Diseño 3D proyecto 3" loading="lazy" /></div>
+                <div class="carousel-slide"><img src="img/3D (4).webp" alt="Diseño 3D proyecto 4" loading="lazy" /></div>
+                <div class="carousel-slide"><img src="img/3D (5).webp" alt="Diseño 3D proyecto 5" loading="lazy" /></div>
+              </div>
+              <button type="button" class="carousel-btn prev" aria-label="Foto anterior de Diseño 3D">‹</button>
+              <button type="button" class="carousel-btn next" aria-label="Siguiente foto de Diseño 3D">›</button>
+              <span class="carousel-counter">1 / 5</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <h3>Diseño 3D</h3>
+                <p>Visualizaciones realistas para validar volúmenes, tonos y acabados antes de iniciar el proyecto.</p>
+              </div>
+              <div class="project-footer">
+                <a href="#cotizar" data-select-service="Diseño 3D" class="text-link">Cotizar diseño 3D →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cotizar -->
+    <section id="cotizar" class="quote-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Cotización</span>
+          <h2>Cuéntanos sobre tu espacio</h2>
+          <p>Completa los datos y te enviaremos un mensaje directo por WhatsApp para coordinar tu propuesta.</p>
+        </div>
+
+        <div class="quote-wrapper">
+          <div class="quote-info-card">
+            <h3>ME ESTUDIO DECO</h3>
+            <p>
+              Atención personalizada para proyectos de interiorismo, mobiliario a medida y visualización 3D.
+            </p>
+            <ul class="quote-contact-list">
+              <li><strong>WhatsApp:</strong> +56 9 5908 9885</li>
+              <li><strong>Correo:</strong> contacto@mestudio.cl</li>
+              <li><strong>Instagram:</strong> @me_estudiodeco</li>
+            </ul>
+          </div>
+
+          <form id="quoteForm" class="quote-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
+              </div>
+
+              <div class="form-group">
+                <label for="comuna">Comuna / Ciudad</label>
+                <input type="text" id="comuna" name="comuna" placeholder="Ej. Melipilla, Santiago..." required />
+              </div>
             </div>
 
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
-              <button type="submit" class="flex-1 inline-flex items-center justify-center gap-3 bg-sage hover:bg-sage-dark text-white text-sm font-medium py-3.5 px-6 rounded-full shadow-sm transition-all">
-                <span>Enviar cotización por WhatsApp</span>
-                <span aria-hidden="true">→</span>
-              </button>
-              <button type="button" id="copy-email-btn" class="inline-flex items-center justify-center bg-white hover:bg-neutral-50 text-charcoal border border-neutral-200 text-xs sm:text-sm font-medium py-3.5 px-6 rounded-full transition-colors">
-                Copiar texto para correo
-              </button>
+            <div class="form-group">
+              <label for="servicio">¿En qué necesitas cotizar?</label>
+              <select id="servicio" name="servicio" required>
+                <option value="Muebles a medida">Muebles a medida</option>
+                <option value="Asesoría en diseño">Asesoría en diseño</option>
+                <option value="Diseño 3D">Diseño 3D</option>
+              </select>
             </div>
-            <p id="copy-feedback" class="hidden text-xs text-terra font-medium text-center">✓ Texto copiado al portapapeles. Puedes pegarlo en tu correo para contacto@mestudio.cl</p>
+
+            <div class="form-group">
+              <label for="mensaje">Detalles del proyecto</label>
+              <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos qué espacio quieres intervenir, medidas aproximadas o idea general..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-terracotta">Enviar cotización por WhatsApp</button>
           </form>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- Footer -->
-  <footer class="bg-white border-t border-neutral-100 py-8">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-neutral-500">
-      <p>
-        <strong class="font-medium text-charcoal">ME Estudio Deco</strong> · Maca Espinoza (@me_estudiodeco) · <a href="https://mestudio.cl" class="hover:text-terra transition-colors">mestudio.cl</a>
-      </p>
-      <div class="flex items-center gap-6">
-        <a href="https://www.instagram.com/me_estudiodeco/" target="_blank" rel="noopener noreferrer" class="hover:text-terra transition-colors">Instagram</a>
-        <a href="mailto:contacto@mestudio.cl" class="hover:text-terra transition-colors">contacto@mestudio.cl</a>
-      </div>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>ME ESTUDIO</strong> · mestudio.cl</span>
+      <span>contacto@mestudio.cl · @me_estudiodeco</span>
     </div>
   </footer>
 
-  <!-- Floating WhatsApp Button -->
   <a
-    href="https://wa.me/56900000000?text=Hola%20Maca%2C%20vengo%20desde%20mestudio.cl%20y%20me%20gustar%C3%ADa%20cotizar%20un%20proyecto."
+    href="https://wa.me/56959089885?text=Hola%20Maca%2C%20quiero%20cotizar%20un%20proyecto%20en%20ME%20ESTUDIO%20DECO."
     target="_blank"
     rel="noopener noreferrer"
-    class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2.5 bg-sage hover:bg-sage-dark text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-full shadow-lg transition-all"
+    class="whatsapp-float"
+    aria-label="Hablemos por WhatsApp"
   >
-    <span class="w-2 h-2 rounded-full bg-white"></span>
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19.11 17.21c-.27-.14-1.61-.79-1.86-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.15-.42-2.19-1.35-.81-.72-1.36-1.61-1.52-1.88-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.02-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.27 0 1.34.98 2.63 1.11 2.81.14.18 1.92 2.93 4.66 4.11.65.28 1.16.45 1.55.57.65.21 1.25.18 1.72.11.52-.08 1.61-.66 1.84-1.29.23-.63.23-1.18.16-1.29-.07-.11-.25-.18-.52-.32zM16.05 3C8.87 3 3.05 8.82 3.05 16c0 2.29.6 4.53 1.74 6.51L3 29l6.67-1.75A12.94 12.94 0 0 0 16.05 29c7.18 0 13-5.82 13-13s-5.82-13-13-13zm0 23.68c-1.99 0-3.93-.53-5.63-1.54l-.4-.24-3.96 1.04 1.06-3.86-.26-.41A10.65 10.65 0 0 1 5.37 16c0-5.89 4.79-10.68 10.68-10.68 5.89 0 10.68 4.79 10.68 10.68 0 5.89-4.79 10.68-10.68 10.68z"/></svg>
     <span>Hablemos por WhatsApp</span>
   </a>
 
   <script>
-    // Configuración editable de WhatsApp (reemplazar con el número real de Maca Espinoza con código país 569...)
-    const WHATSAPP_NUMBER = '56900000000';
+    const WHATSAPP_NUMBER = '56959089885';
 
-    // Selector de servicio en formulario
-    let selectedService = 'Mobiliario a medida';
-    const servicePills = document.querySelectorAll('.service-pill');
-
-    function selectServiceOption(value) {
-      selectedService = value;
-      servicePills.forEach((btn) => {
-        const isMatch = btn.dataset.value === value;
-        btn.classList.toggle('active', isMatch);
-        btn.classList.toggle('bg-terra', isMatch);
-        btn.classList.toggle('text-white', isMatch);
-        btn.classList.toggle('border-terra', isMatch);
-        btn.classList.toggle('font-medium', isMatch);
-        btn.classList.toggle('bg-white', !isMatch);
-        btn.classList.toggle('text-charcoal', !isMatch);
-        btn.classList.toggle('border-neutral-200', !isMatch);
-        btn.classList.toggle('font-normal', !isMatch);
-      });
-    }
-
-    servicePills.forEach((pill) => {
-      pill.addEventListener('click', () => selectServiceOption(pill.dataset.value));
-    });
-
-    document.querySelectorAll('.service-cta').forEach((cta) => {
-      cta.addEventListener('click', () => {
-        if (cta.dataset.service) {
-          selectServiceOption(cta.dataset.service);
-        }
-      });
-    });
-
-    // Construir mensaje de cotización
-    function buildQuoteMessage() {
-      const name = document.getElementById('client-name').value.trim() || 'No indicado';
-      const comuna = document.getElementById('client-comuna').value.trim() || 'No indicada';
-      const details = document.getElementById('client-details').value.trim() || 'Me gustaría recibir más información.';
-      return `Hola Maca, vengo desde mestudio.cl y quiero cotizar:
-• Servicio: ${selectedService}
-• Nombre: ${name}
-• Comuna: ${comuna}
-• Detalles: ${details}`;
-    }
-
-    document.getElementById('quote-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const text = encodeURIComponent(buildQuoteMessage());
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank', 'noopener,noreferrer');
-    });
-
-    document.getElementById('copy-email-btn').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(buildQuoteMessage());
-        const feedback = document.getElementById('copy-feedback');
-        feedback.classList.remove('hidden');
-        setTimeout(() => feedback.classList.add('hidden'), 4000);
-      } catch (err) {
-        alert('No se pudo copiar automáticamente. Por favor copia los datos manualmente.');
-      }
-    });
-
-    // Filtro de portafolio
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
-
-    filterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter;
-        filterBtns.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('bg-charcoal', active);
-          b.classList.toggle('text-white', active);
-          b.classList.toggle('font-medium', active);
-          b.classList.toggle('border', !active);
-          b.classList.toggle('border-neutral-200', !active);
-          b.classList.toggle('text-neutral-600', !active);
-          b.classList.toggle('font-normal', !active);
-        });
-
-        projectCards.forEach((card) => {
-          const show = filter === 'all' || card.dataset.category === filter;
-          card.classList.toggle('hidden', !show);
-        });
-      });
-    });
-
-    // Carruseles en cards de proyectos
+    // Carruseles de portafolio
     document.querySelectorAll('[data-carousel]').forEach((carousel) => {
       const track = carousel.querySelector('.carousel-track');
       const slides = carousel.querySelectorAll('.carousel-slide');
-      const prevBtn = carousel.querySelector('.carousel-prev');
-      const nextBtn = carousel.querySelector('.carousel-next');
-      const dotsContainer = carousel.querySelector('.carousel-dots');
+      const prevBtn = carousel.querySelector('.prev');
+      const nextBtn = carousel.querySelector('.next');
+      const counter = carousel.querySelector('.carousel-counter');
       let index = 0;
-      let startX = 0;
 
-      slides.forEach((_, i) => {
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.ariaLabel = `Ir a imagen ${i + 1}`;
-        dot.className = `h-1.5 rounded-full transition-all ${i === 0 ? 'w-4 bg-white' : 'w-1.5 bg-white/60'}`;
-        dot.addEventListener('click', () => goTo(i));
-        dotsContainer.appendChild(dot);
-      });
-
-      const dots = dotsContainer.querySelectorAll('button');
-
-      function goTo(newIndex) {
-        index = (newIndex + slides.length) % slides.length;
+      function updateCarousel() {
         track.style.transform = `translateX(-${index * 100}%)`;
-        dots.forEach((d, i) => {
-          d.className = `h-1.5 rounded-full transition-all ${i === index ? 'w-4 bg-white' : 'w-1.5 bg-white/60'}`;
-        });
+        if (counter) {
+          counter.textContent = `${index + 1} / ${slides.length}`;
+        }
       }
 
-      prevBtn.addEventListener('click', () => goTo(index - 1));
-      nextBtn.addEventListener('click', () => goTo(index + 1));
+      prevBtn?.addEventListener('click', () => {
+        index = index > 0 ? index - 1 : slides.length - 1;
+        updateCarousel();
+      });
 
-      carousel.addEventListener('touchstart', (e) => {
-        startX = e.touches[0].clientX;
-      }, { passive: true });
+      nextBtn?.addEventListener('click', () => {
+        index = index < slides.length - 1 ? index + 1 : 0;
+        updateCarousel();
+      });
+    });
 
-      carousel.addEventListener('touchend', (e) => {
-        const diff = startX - e.changedTouches[0].clientX;
-        if (Math.abs(diff) > 40) {
-          goTo(diff > 0 ? index + 1 : index - 1);
+    // Preseleccionar opción de cotización
+    const serviceSelect = document.getElementById('servicio');
+    document.querySelectorAll('[data-select-service]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const value = trigger.getAttribute('data-select-service');
+        if (serviceSelect && value) {
+          serviceSelect.value = value;
         }
       });
+    });
+
+    // Envío a WhatsApp
+    document.getElementById('quoteForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const comuna = document.getElementById('comuna').value.trim();
+      const servicio = document.getElementById('servicio').value;
+      const mensaje = document.getElementById('mensaje').value.trim();
+
+      const texto = [
+        `Hola Maca, soy ${nombre} (${comuna}).`,
+        `Me gustaría cotizar: ${servicio}.`,
+        mensaje ? `Detalles: ${mensaje}` : ''
+      ].filter(Boolean).join('\n');
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
     });
   </script>
 </body>

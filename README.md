@@ -4,11 +4,12 @@ Sitio web oficial one-page para **ME Estudio Deco** (Maca Espinoza — `@me_estu
 
 ## Estructura de archivos
 
-- `index.html`: Landing page completa con paleta editorial (`#A8764C` terracota, `#9BA294` verde salvia y `#FAF8F5` arena), tipografía `Outfit`, carruseles interactivos en cada card de portafolio y formulario conectado a WhatsApp y `contacto@mestudio.cl`.
-- `vercel.json`: Configuración de despliegue estático y encabezados de seguridad para Vercel.
+- `index.html`: Landing page completa con portada minimalista **ME ESTUDIO**, servicios (*Mobiliario a medida*, *Proyectos y planimetría básica*, *Asesoría en decoración*), portafolio 2026 con carruseles (*Cocinas*, *Racks*, *Closet*, *Diseño 3D*) y cotizador conectado a WhatsApp (`+56 9 5908 9885`).
+- `vercel.json`: Configuración de despliegue estático, encabezados de seguridad y caché para imágenes `.webp` en Vercel.
+- `img/`: Carpeta donde debes colocar tus fotografías `.webp` (`portada.webp`, `Cocina (1).webp`..`Cocina (9).webp`, `Racks (1).webp`..`Racks (9).webp`, `Closet (1).webp`..`Closet (5).webp`, `3D (1).webp`..`3D (5).webp`).
 
-## Antes de publicar en producción
+## Despliegue
 
-1. Abre `index.html` y reemplaza `56900000000` (en `WHATSAPP_NUMBER` y en el botón flotante de WhatsApp) por el número de WhatsApp real de Maca Espinoza.
-2. Reemplaza las URLs de las fotografías de referencia por las fotos reales de los proyectos de ME Estudio Deco (puedes guardarlas en una carpeta `img/` dentro de este mismo repositorio).
-3. Sube esta carpeta a tu repositorio en **GitHub** e impórtalo en **Vercel** conectado al dominio `mestudio.cl`.
+1. Copia tus 29 archivos `.webp` dentro de la carpeta `img/`.
+2. Sube el contenido de esta carpeta a la raíz del repositorio `Yanng05/mestudio-web` en GitHub.
+3. Vercel desplegará automáticamente los cambios en `https://mestudio.cl`.
