@@ -818,7 +818,7 @@
           </p>
 
           <div class="hero-actions">
-            <a href="https://wa.me/56959089885?text=Hola%20Maca%2C%20quiero%20cotizar%20mi%20proyecto%20en%20M.E%20STUDIO%20DECO." target="_blank" rel="noopener noreferrer" class="btn btn-primary">Cotizar mi proyecto por WhatsApp →</a>
+            <a href="https://wa.me/56959089885?text=Hola%20Maca%2C%20te%20escribo%20desde%20M.E%20ESTUDIO%20DECO%20porque%20quiero%20cotizar%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="btn btn-primary">Cotizar mi proyecto por WhatsApp →</a>
             <a href="#proyectos" class="btn btn-outline">Ver proyectos realizados</a>
           </div>
 
@@ -1088,7 +1088,7 @@
   </footer>
 
   <a
-    href="https://wa.me/56959089885?text=Hola%20Maca%2C%20quiero%20cotizar%20un%20proyecto%20en%20M.E%20STUDIO%20DECO."
+    href="https://wa.me/56959089885?text=Hola%20Maca%2C%20te%20escribo%20desde%20M.E%20ESTUDIO%20DECO%20porque%20quiero%20cotizar%20un%20proyecto."
     target="_blank"
     rel="noopener noreferrer"
     class="whatsapp-float"
@@ -1173,11 +1173,9 @@
       const cuerpo = [
         `Hola Maca,`,
         ``,
-        `Hola, soy ${nombre} de ${comuna} y quiero cotizar ${servicio} con M.E ESTUDIO DECO.`,
-        mensaje ? `Detalles del proyecto:
-${mensaje}` : ''
-      ].filter((line, idx, arr) => !(line === '' && arr[idx - 1] === '')).join('
-');
+        `Soy ${nombre} de ${comuna} y quiero cotizar ${servicio} con M.E ESTUDIO DECO.`,
+        mensaje ? `Detalles del proyecto:\n${mensaje}` : ''
+      ].filter((line, idx, arr) => !(line === '' && arr[idx - 1] === '')).join('\n');
 
       const mailtoUrl = `mailto:${QUOTE_EMAIL}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
       const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(QUOTE_EMAIL)}&su=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
