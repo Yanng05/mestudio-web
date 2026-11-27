@@ -1161,7 +1161,7 @@
       });
     });
 
-    // Envío de cotización por correo electrónico a contacto@mestudio.cl
+    // Envío de cotización por correo electrónico a contacto@mestudio.cl (con respaldo de Gmail web si no hay app de correo instalada)
     document.getElementById('quoteForm')?.addEventListener('submit', (e) => {
       e.preventDefault();
       const nombre = document.getElementById('nombre').value.trim();
@@ -1173,13 +1173,27 @@
       const cuerpo = [
         `Hola Maca,`,
         ``,
-        `Soy ${nombre} de ${comuna} y me gustaría cotizar: ${servicio}.`,
+        `Hola, soy ${nombre} de ${comuna} y quiero cotizar ${servicio} con M.E ESTUDIO DECO.`,
         mensaje ? `Detalles del proyecto:
 ${mensaje}` : ''
-      ].filter((line, idx, arr) => !(line === '' && arr[idx - 1] === '')).join('\n');
+      ].filter((line, idx, arr) => !(line === '' && arr[idx - 1] === '')).join('
+');
 
       const mailtoUrl = `mailto:${QUOTE_EMAIL}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
-      window.location.href = mailtoUrl;
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(QUOTE_EMAIL)}&su=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+
+      const launcher = document.createElement('a');
+      launcher.href = mailtoUrl;
+      launcher.style.display = 'none';
+      document.body.appendChild(launcher);
+      launcher.click();
+      launcher.remove();
+
+      setTimeout(() => {
+        if (document.hasFocus()) {
+          window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+        }
+      }, 650);
     });
   </script>
 </body>
