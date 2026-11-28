@@ -1046,32 +1046,28 @@
             </ul>
           </div>
 
-          <form id="quoteForm" class="quote-form" method="POST">
-            <input type="hidden" name="_subject" id="formSubject" value="Nueva cotización — M.E ESTUDIO DECO" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
-
+          <form id="quoteForm" class="quote-form" novalidate onsubmit="return false;">
             <div class="form-row">
               <div class="form-group">
                 <label for="nombre">Nombre</label>
-                <input type="text" id="nombre" name="Nombre" placeholder="Tu nombre" required />
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
               </div>
 
               <div class="form-group">
                 <label for="telefono">Teléfono</label>
-                <input type="tel" id="telefono" name="Teléfono" placeholder="Ej. +56 9 1234 5678" required />
+                <input type="tel" id="telefono" name="telefono" placeholder="Ej. +56 9 1234 5678" required />
               </div>
             </div>
 
             <div class="form-row">
               <div class="form-group">
                 <label for="correo">Correo</label>
-                <input type="email" id="correo" name="Correo" placeholder="tu@correo.cl" required />
+                <input type="email" id="correo" name="correo" placeholder="tu@correo.cl" required />
               </div>
 
               <div class="form-group">
                 <label for="servicio">Tipo de proyecto</label>
-                <select id="servicio" name="Tipo de proyecto" required>
+                <select id="servicio" name="servicio" required>
                   <option value="Muebles a medida">Muebles a medida</option>
                   <option value="Diseño 3D">Diseño 3D</option>
                   <option value="Asesoría en diseño">Asesoría en diseño</option>
@@ -1081,10 +1077,10 @@
 
             <div class="form-group">
               <label for="mensaje">Detalles del proyecto</label>
-              <textarea id="mensaje" name="Detalles del proyecto" placeholder="Cuéntanos qué espacio quieres intervenir, comuna, medidas aproximadas o idea general..."></textarea>
+              <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos qué espacio quieres intervenir, comuna, medidas aproximadas o idea general..."></textarea>
             </div>
 
-            <button type="submit" id="quoteSubmitBtn" class="btn btn-terracotta">Enviar cotización</button>
+            <button type="button" id="quoteSubmitBtn" class="btn btn-terracotta">Enviar cotización</button>
             <div id="quoteStatus" aria-live="polite" style="margin-top:14px;font-size:0.92rem;line-height:1.5;color:#5C5650;"></div>
           </form>
         </div>
@@ -1176,23 +1172,39 @@
       });
     });
 
-    // Envío de cotización con Nombre, Teléfono, Correo y Tipo de proyecto desde contacto@mestudio.cl al Gmail de Maca
+    // Envío seguro sin provocar HTTP 405 en servidores estáticos
     const STUDIO_SENDER_EMAIL = 'contacto@mestudio.cl';
     const MACA_GMAIL_TARGET = 'contacto@mestudio.cl'; // Cambia aquí por el Gmail exacto de Maca si es distinto
 
     const quoteForm = document.getElementById('quoteForm');
     const quoteSubmitBtn = document.getElementById('quoteSubmitBtn');
     const quoteStatus = document.getElementById('quoteStatus');
-    const formSubject = document.getElementById('formSubject');
 
-    quoteForm?.addEventListener('submit', async (e) => {
-      e.preventDefault();
+    async function handleQuoteSend(event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
 
-      const nombre = document.getElementById('nombre').value.trim();
-      const telefono = document.getElementById('telefono').value.trim();
-      const correo = document.getElementById('correo').value.trim();
-      const tipoProyecto = document.getElementById('servicio').value;
-      const mensaje = document.getElementById('mensaje').value.trim();
+      const nombreInput = document.getElementById('nombre');
+      const telefonoInput = document.getElementById('telefono');
+      const correoInput = document.getElementById('correo');
+      const servicioInput = document.getElementById('servicio');
+      const mensajeInput = document.getElementById('mensaje');
+
+      const nombre = nombreInput ? nombreInput.value.trim() : '';
+      const telefono = telefonoInput ? telefonoInput.value.trim() : '';
+      const correo = correoInput ? correoInput.value.trim() : '';
+      const tipoProyecto = servicioInput ? servicioInput.value : 'Muebles a medida';
+      const mensaje = mensajeInput ? mensajeInput.value.trim() : '';
+
+      if (!nombre || !telefono || !correo) {
+        if (quoteStatus) {
+          quoteStatus.style.color = '#8D5F39';
+          quoteStatus.textContent = 'Por favor completa Nombre, Teléfono y Correo antes de enviar.';
+        }
+        return false;
+      }
 
       const asunto = `Cotización ${tipoProyecto} — ${nombre} (${STUDIO_SENDER_EMAIL})`;
       const cuerpo = [
@@ -1208,8 +1220,8 @@ ${mensaje}` : ''
 ');
 
       const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(MACA_GMAIL_TARGET)}&su=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+      const mailtoUrl = `mailto:${encodeURIComponent(MACA_GMAIL_TARGET)}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
 
-      if (formSubject) formSubject.value = asunto;
       if (quoteSubmitBtn) {
         quoteSubmitBtn.disabled = true;
         quoteSubmitBtn.textContent = 'Enviando...';
@@ -1219,6 +1231,9 @@ ${mensaje}` : ''
         quoteStatus.textContent = `Enviando desde ${STUDIO_SENDER_EMAIL} al Gmail de Maca...`;
       }
 
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 6000);
+
       try {
         const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(MACA_GMAIL_TARGET)}`, {
           method: 'POST',
@@ -1226,6 +1241,7 @@ ${mensaje}` : ''
             'Content-Type': 'application/json',
             'Accept': 'application/json'
           },
+          signal: controller.signal,
           body: JSON.stringify({
             _subject: asunto,
             _template: 'table',
@@ -1238,21 +1254,27 @@ ${mensaje}` : ''
           })
         });
 
+        clearTimeout(timer);
         const data = await res.json();
+
         if (res.ok && (data.success === 'true' || data.success === true)) {
-          quoteForm.reset();
+          quoteForm?.reset();
           if (quoteStatus) {
             quoteStatus.style.color = '#1B4733';
             quoteStatus.innerHTML = `Cotización enviada desde <strong>${STUDIO_SENDER_EMAIL}</strong> al Gmail de Maca.`;
           }
         } else {
-          throw new Error('Fallback a Gmail');
+          throw new Error('AJAX no confirmado');
         }
       } catch (err) {
-        window.open(gmailComposeUrl, '_blank', 'noopener,noreferrer');
+        clearTimeout(timer);
+        try {
+          window.open(gmailComposeUrl, '_blank', 'noopener,noreferrer');
+        } catch (_) {}
+
         if (quoteStatus) {
           quoteStatus.style.color = '#1B4733';
-          quoteStatus.innerHTML = `Se abrió Gmail con los datos listos desde <strong>${STUDIO_SENDER_EMAIL}</strong>. Si no se abrió, <a href="${gmailComposeUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:600;">haz clic aquí para abrir Gmail</a>.`;
+          quoteStatus.innerHTML = `Datos listos desde <strong>${STUDIO_SENDER_EMAIL}</strong> para el Gmail de Maca. <a href="${gmailComposeUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:600;">Abrir Gmail</a> · <a href="${mailtoUrl}" style="text-decoration:underline;font-weight:600;">Abrir correo</a>`;
         }
       } finally {
         if (quoteSubmitBtn) {
@@ -1260,7 +1282,12 @@ ${mensaje}` : ''
           quoteSubmitBtn.textContent = 'Enviar cotización';
         }
       }
-    });
+
+      return false;
+    }
+
+    quoteForm?.addEventListener('submit', handleQuoteSend);
+    quoteSubmitBtn?.addEventListener('click', handleQuoteSend);
   </script>
 </body>
 </html>
