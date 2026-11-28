@@ -1172,10 +1172,7 @@
       });
     });
 
-    // Envío seguro sin provocar HTTP 405 en servidores estáticos
-    const STUDIO_SENDER_EMAIL = 'contacto@mestudio.cl';
-    const MACA_GMAIL_TARGET = 'contacto@mestudio.cl'; // Cambia aquí por el Gmail exacto de Maca si es distinto
-
+    // Envío directo vía Vercel Serverless (/api/cotizar -> Resend desde contacto@mestudio.cl)
     const quoteForm = document.getElementById('quoteForm');
     const quoteSubmitBtn = document.getElementById('quoteSubmitBtn');
     const quoteStatus = document.getElementById('quoteStatus');
@@ -1186,17 +1183,11 @@
         event.stopPropagation();
       }
 
-      const nombreInput = document.getElementById('nombre');
-      const telefonoInput = document.getElementById('telefono');
-      const correoInput = document.getElementById('correo');
-      const servicioInput = document.getElementById('servicio');
-      const mensajeInput = document.getElementById('mensaje');
-
-      const nombre = nombreInput ? nombreInput.value.trim() : '';
-      const telefono = telefonoInput ? telefonoInput.value.trim() : '';
-      const correo = correoInput ? correoInput.value.trim() : '';
-      const tipoProyecto = servicioInput ? servicioInput.value : 'Muebles a medida';
-      const mensaje = mensajeInput ? mensajeInput.value.trim() : '';
+      const nombre = document.getElementById('nombre')?.value.trim() || '';
+      const telefono = document.getElementById('telefono')?.value.trim() || '';
+      const correo = document.getElementById('correo')?.value.trim() || '';
+      const tipoProyecto = document.getElementById('servicio')?.value || 'Muebles a medida';
+      const mensaje = document.getElementById('mensaje')?.value.trim() || '';
 
       if (!nombre || !telefono || !correo) {
         if (quoteStatus) {
@@ -1206,75 +1197,46 @@
         return false;
       }
 
-      const asunto = `Cotización ${tipoProyecto} — ${nombre} (${STUDIO_SENDER_EMAIL})`;
-      const cuerpo = [
-        `Enviado desde: ${STUDIO_SENDER_EMAIL}`,
-        `Nombre: ${nombre}`,
-        `Teléfono: ${telefono}`,
-        `Correo: ${correo}`,
-        `Tipo de proyecto: ${tipoProyecto}`,
-        mensaje ? `
-Detalles del proyecto:
-${mensaje}` : ''
-      ].filter(Boolean).join('
-');
-
-      const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(MACA_GMAIL_TARGET)}&su=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
-      const mailtoUrl = `mailto:${encodeURIComponent(MACA_GMAIL_TARGET)}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
-
       if (quoteSubmitBtn) {
         quoteSubmitBtn.disabled = true;
         quoteSubmitBtn.textContent = 'Enviando...';
       }
       if (quoteStatus) {
         quoteStatus.style.color = '#5C5650';
-        quoteStatus.textContent = `Enviando desde ${STUDIO_SENDER_EMAIL} al Gmail de Maca...`;
+        quoteStatus.textContent = 'Enviando cotización desde contacto@mestudio.cl...';
       }
 
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 6000);
-
       try {
-        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(MACA_GMAIL_TARGET)}`, {
+        const res = await fetch('/api/cotizar', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json'
           },
-          signal: controller.signal,
           body: JSON.stringify({
-            _subject: asunto,
-            _template: 'table',
-            'Remitente estudio': STUDIO_SENDER_EMAIL,
-            Nombre: nombre,
-            Teléfono: telefono,
-            Correo: correo,
-            'Tipo de proyecto': tipoProyecto,
-            'Detalles del proyecto': mensaje || 'Sin detalles adicionales'
+            nombre,
+            telefono,
+            correo,
+            tipoProyecto,
+            mensaje
           })
         });
 
-        clearTimeout(timer);
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
 
-        if (res.ok && (data.success === 'true' || data.success === true)) {
+        if (res.ok && data.ok) {
           quoteForm?.reset();
           if (quoteStatus) {
             quoteStatus.style.color = '#1B4733';
-            quoteStatus.innerHTML = `Cotización enviada desde <strong>${STUDIO_SENDER_EMAIL}</strong> al Gmail de Maca.`;
+            quoteStatus.innerHTML = '¡Cotización enviada con éxito! Maca recibió tu solicitud desde <strong>contacto@mestudio.cl</strong> y te responderá a la brevedad.';
           }
         } else {
-          throw new Error('AJAX no confirmado');
+          throw new Error(data.error || 'No se pudo completar el envío');
         }
       } catch (err) {
-        clearTimeout(timer);
-        try {
-          window.open(gmailComposeUrl, '_blank', 'noopener,noreferrer');
-        } catch (_) {}
-
         if (quoteStatus) {
-          quoteStatus.style.color = '#1B4733';
-          quoteStatus.innerHTML = `Datos listos desde <strong>${STUDIO_SENDER_EMAIL}</strong> para el Gmail de Maca. <a href="${gmailComposeUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:600;">Abrir Gmail</a> · <a href="${mailtoUrl}" style="text-decoration:underline;font-weight:600;">Abrir correo</a>`;
+          quoteStatus.style.color = '#8D5F39';
+          quoteStatus.innerHTML = 'No se pudo enviar en este momento. Escríbenos directo a <a href="mailto:contacto@mestudio.cl" style="text-decoration:underline;font-weight:600;">contacto@mestudio.cl</a> o por <a href="https://wa.me/56959089885" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:600;">WhatsApp</a>.';
         }
       } finally {
         if (quoteSubmitBtn) {
